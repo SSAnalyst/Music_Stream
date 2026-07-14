@@ -1,0 +1,363 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+}
+
+.player-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #667eea;
+    font-size: 28px;
+}
+
+.album-art {
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.album-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.track-info {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.track-info h2 {
+    color: #333;
+    font-size: 20px;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-info p {
+    color: #999;
+    font-size: 14px;
+}
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.progress-container span {
+    font-size: 12px;
+    color: #666;
+    min-width: 35px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    position: relative;
+    cursor: pointer;
+}
+
+.progress {
+    height: 100%;
+    background: #667eea;
+    border-radius: 3px;
+    width: 0%;
+}
+
+.progress-container input[type="range"] {
+    position: absolute;
+    width: 100%;
+    height: 6px;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    appearance: none;
+    background: transparent;
+    z-index: 10;
+}
+
+.progress-container input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    background: #667eea;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.5);
+}
+
+.progress-container input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    background: #667eea;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 8px rgba(102, 126, 234, 0.5);
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.control-btn {
+    background: #f0f0f0;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    color: #333;
+}
+
+.control-btn:hover {
+    background: #e0e0e0;
+    transform: scale(1.05);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.play-btn {
+    background: #667eea;
+    color: white;
+    padding: 14px 30px;
+    font-size: 16px;
+}
+
+.play-btn:hover {
+    background: #764ba2;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f8f8f8;
+    border-radius: 10px;
+}
+
+.volume-control label {
+    min-width: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.volume-control input[type="range"] {
+    flex: 1;
+    height: 4px;
+    cursor: pointer;
+    appearance: none;
+    background: #ddd;
+    border-radius: 2px;
+}
+
+.volume-control input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: #667eea;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.volume-control input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    background: #667eea;
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+}
+
+.volume-control span {
+    min-width: 40px;
+    text-align: right;
+    font-size: 12px;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.playlist-container {
+    margin-bottom: 25px;
+}
+
+.playlist-container h3 {
+    color: #333;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.playlist {
+    max-height: 250px;
+    overflow-y: auto;
+    background: #f8f8f8;
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.playlist-item {
+    padding: 10px 12px;
+    background: white;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-left: 3px solid transparent;
+}
+
+.playlist-item:hover {
+    background: #f0f0f0;
+    transform: translateX(5px);
+}
+
+.playlist-item.active {
+    background: #e8eaf6;
+    border-left-color: #667eea;
+    font-weight: 600;
+    color: #667eea;
+}
+
+.upload-section {
+    display: flex;
+    gap: 10px;
+}
+
+#fileInput {
+    display: none;
+}
+
+.upload-btn {
+    flex: 1;
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-btn:hover {
+    background: #764ba2;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.upload-btn:active {
+    transform: scale(0.98);
+}
+
+/* Scrollbar styling */
+.playlist::-webkit-scrollbar {
+    width: 6px;
+}
+
+.playlist::-webkit-scrollbar-track {
+    background: #f0f0f0;
+    border-radius: 10px;
+}
+
+.playlist::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+.playlist::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+    .player-card {
+        padding: 20px;
+    }
+
+    .album-art {
+        height: 220px;
+        margin-bottom: 20px;
+    }
+
+    .controls {
+        gap: 10px;
+    }
+
+    .control-btn {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .play-btn {
+        padding: 12px 25px;
+    }
+
+    .track-info h2 {
+        font-size: 18px;
+    }
+}
