@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="player-card">
+            <div class="header">
+                <h1>Audio Player</h1>
+            </div>
+
+            <div class="album-art">
+                <img id="albumArt" src="default-album.png" alt="Album Art">
+            </div>
+
+            <div class="track-info">
+                <h2 id="trackTitle">No track selected</h2>
+                <p id="trackArtist">Select a track to play</p>
+            </div>
+
+            <div class="progress-container">
+                <span id="currentTime">0:00</span>
+                <div class="progress-bar">
+                    <div id="progress" class="progress"></div>
+                    <input type="range" id="progressSlider" min="0" max="100" value="0">
+                </div>
+                <span id="duration">0:00</span>
+            </div>
+
+            <div class="controls">
+                <button id="prevBtn" class="control-btn">⏮️ Prev</button>
+                <button id="playBtn" class="control-btn play-btn">▶️ Play</button>
+                <button id="nextBtn" class="control-btn">Next ⏭️</button>
+            </div>
+
+            <div class="volume-control">
+                <label for="volumeSlider">Volume</label>
+                <input type="range" id="volumeSlider" min="0" max="100" value="70">
+                <span id="volumeValue">70%</span>
+            </div>
+
+            <div class="playlist-container">
+                <h3>Playlist</h3>
+                <div id="playlist" class="playlist"></div>
+            </div>
+
+            <div class="upload-section">
+                <input type="file" id="fileInput" accept="audio/*" multiple>
+                <button id="uploadBtn" class="upload-btn">📁 Add Songs</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
