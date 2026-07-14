@@ -45,6 +45,7 @@ class AudioPlayer {
         this.audioPlayer.addEventListener('ended', () => this.nextTrack());
         this.audioPlayer.addEventListener('play', () => this.updatePlayButton());
         this.audioPlayer.addEventListener('pause', () => this.updatePlayButton());
+        this.audioPlayer.addEventListener('error', (e) => this.handleAudioError(e));
     }
 
     togglePlay() {
@@ -60,7 +61,10 @@ class AudioPlayer {
         if (this.isPlaying) {
             this.audioPlayer.pause();
         } else {
-            this.audioPlayer.play();
+            this.audioPlayer.play().catch(err => {
+                console.error('Play error:', err);
+                alert('Error playing audio. Please try another file.');
+            });
         }
     }
 
@@ -79,18 +83,20 @@ class AudioPlayer {
     }
 
     nextTrack() {
+        if (this.playlist.length === 0) return;
         this.currentTrackIndex = (this.currentTrackIndex + 1) % this.playlist.length;
         this.loadTrack(this.currentTrackIndex);
         if (this.isPlaying) {
-            this.audioPlayer.play();
+            this.audioPlayer.play().catch(err => console.error('Play error:', err));
         }
     }
 
     prevTrack() {
+        if (this.playlist.length === 0) return;
         this.currentTrackIndex = (this.currentTrackIndex - 1 + this.playlist.length) % this.playlist.length;
         this.loadTrack(this.currentTrackIndex);
         if (this.isPlaying) {
-            this.audioPlayer.play();
+            this.audioPlayer.play().catch(err => console.error('Play error:', err));
         }
     }
 
@@ -136,27 +142,47 @@ class AudioPlayer {
 
     handleFileUpload(event) {
         const files = event.target.files;
-        let addedCount = 0;
+        let processedCount = 0;
+        let successCount = 0;
 
         Array.from(files).forEach(file => {
             if (file.type.startsWith('audio/')) {
                 const reader = new FileReader();
+                
                 reader.onload = (e) => {
-                    const track = {
-                        name: file.name.replace(/\.[^.]+$/, ''),
-                        url: e.target.result,
-                        type: file.type
-                    };
-                    this.playlist.push(track);
-                    addedCount++;
-
-                    if (addedCount === files.length || Array.from(files).indexOf(file) === Array.from(files).length - 1) {
+                    try {
+                        const track = {
+                            name: file.name.replace(/\.[^.]+$/, ''),
+                            url: e.target.result,  // Data URL
+                            type: file.type
+                        };
+                        this.playlist.push(track);
+                        successCount++;
+                    } catch (error) {
+                        console.error('Error loading file:', error);
+                    }
+                    
+                    processedCount++;
+                    
+                    // After all files are processed
+                    if (processedCount === Array.from(files).filter(f => f.type.startsWith('audio/')).length) {
                         this.renderPlaylist();
                         this.savePlaylist();
-                        alert(`Added ${addedCount} song(s) to your library`);
+                        if (successCount > 0) {
+                            alert(`✅ Added ${successCount} song(s) to your library!\n\nClick on a song or use Play button to start playing.`);
+                        } else {
+                            alert('❌ No valid audio files were added.');
+                        }
                     }
                 };
-                reader.readAsArrayBuffer(file);
+                
+                reader.onerror = () => {
+                    console.error('Error reading file:', file.name);
+                    processedCount++;
+                };
+                
+                // FIX: Use readAsDataURL instead of readAsArrayBuffer
+                reader.readAsDataURL(file);
             }
         });
 
@@ -180,7 +206,10 @@ class AudioPlayer {
             item.textContent = track.name;
             item.addEventListener('click', () => {
                 this.loadTrack(index);
-                this.audioPlayer.play();
+                this.audioPlayer.play().catch(err => {
+                    console.error('Play error:', err);
+                    alert('Error playing this track. Try another file.');
+                });
             });
             this.playlistEl.appendChild(item);
         });
@@ -198,7 +227,7 @@ class AudioPlayer {
     }
 
     savePlaylist() {
-        // Store playlist metadata (without the ArrayBuffer data for localStorage)
+        // Store playlist metadata (without the URL data for localStorage)
         const playlistData = this.playlist.map(track => ({
             name: track.name,
             type: track.type
@@ -215,6 +244,7 @@ class AudioPlayer {
             try {
                 this.currentTrackIndex = parseInt(savedIndex) || 0;
                 // Return empty array since we can't restore the audio URLs from localStorage
+                // Data URLs are too large and can't persist across sessions
                 // Users will need to re-add songs on page reload
                 return [];
             } catch (e) {
@@ -222,6 +252,19 @@ class AudioPlayer {
             }
         }
         return [];
+    }
+
+    handleAudioError(e) {
+        console.error('Audio error:', e);
+        const errorCode = this.audioPlayer.error?.code;
+        let errorMsg = 'Unknown error';
+        
+        if (errorCode === 1) errorMsg = 'ABORTED - Playback aborted';
+        else if (errorCode === 2) errorMsg = 'NETWORK - Network error';
+        else if (errorCode === 3) errorMsg = 'DECODE - Decoding error';
+        else if (errorCode === 4) errorMsg = 'SRC_NOT_SUPPORTED - Format not supported';
+        
+        console.error('Audio error:', errorMsg);
     }
 }
 
