@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# Cache
+.cache/
+.parcel-cache/
+
+# Music folder will be user-managed
+music/*.mp3
+music/*.wav
+music/*.ogg
+music/*.m4a
+music/*.flac
